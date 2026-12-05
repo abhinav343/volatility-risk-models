@@ -1,0 +1,15 @@
+[project]
+name = "volrisk"
+version = "1.0.0"
+description = "GARCH, GJR-GARCH and EGARCH from scratch; rolling VaR/ES forecasts for the S&P 500 with Kupiec, Christoffersen, Basel traffic-light and Diebold-Mariano tests."
+authors = [{ name = "Abhinav Gupta" }]
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pandas>=2.0", "numba>=0.58", "matplotlib>=3.7", "yfinance>=0.2.40"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "arch>=6"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
