@@ -2,8 +2,8 @@
 
 ![tests](https://github.com/abhinav343/volatility-risk-models/actions/workflows/tests.yml/badge.svg)
 
-Which volatility model would a risk desk trust? This project estimates the GARCH family **from scratch
-by maximum likelihood** and turns each model into daily 99% Value-at-Risk and 97.5% Expected
+Which volatility model would a risk desk trust? This project estimates the GARCH family **directly
+by maximum likelihood, without a GARCH library,** and turns each model into daily 99% Value-at-Risk and 97.5% Expected
 Shortfall forecasts. It then puts every model through the backtests regulators use, on
 **4,537 out-of-sample trading days**, including the 2008 crisis and the COVID crash.
 
@@ -32,7 +32,8 @@ What the table shows:
   models, but the exceptions *cluster* (independence p < 0.001, 13 in its worst year), because a
   250-day window reacts to a crisis only after it has happened.
 * **Filtered historical simulation combines the two strengths.** GJR-GARCH supplies a fast-reacting
-  volatility, and the empirical distribution of standardised residuals supplies the tail shape.
+  volatility, and the empirical distribution of standardised residuals supplies the tail shape. The pass is
+  not comfortable: it has 28% more exceptions than expected (p = 0.07), and 4 of its 18 Basel years are yellow.
 * **Leverage effect.** In GJR-GARCH-t the symmetric ARCH term is α = 0.000 while the bad-news term is
   γ = 0.21 ± 0.02. S&P 500 volatility reacts almost exclusively to *negative* shocks
   (`figures/news_impact.png`). EGARCH-t has the best in-sample BIC.
@@ -83,7 +84,7 @@ multivariate model (DCC-GARCH or copulas). The S&P 500 index has no transaction 
 Bollerslev 1986, J. Econometrics 31, 307 · Glosten, Jagannathan & Runkle 1993, J. Finance 48, 1779 ·
 Nelson 1991, Econometrica 59, 347 · Bollerslev & Wooldridge 1992, Econometric Rev. 11, 143 · J.P. Morgan
 RiskMetrics (1996) · Kupiec 1995, J. Derivatives 3, 73 · Christoffersen 1998, Int. Econ. Rev. 39, 841 ·
-McNeil & Frey 2000, J. Empirical Finance 7, 271 · Barone-Adesi, Giannopoulos & Vosper 1999 (FHS) ·
+McNeil & Frey 2000, J. Empirical Finance 7, 271 · Barone-Adesi, Giannopoulos & Vosper 1999, J. Futures Markets 19, 583 (FHS) ·
 Diebold & Mariano 1995, JBES 13, 253 · Patton 2011, J. Econometrics 160, 246 · Basel Committee (1996),
 *Supervisory framework for the use of backtesting*
 
